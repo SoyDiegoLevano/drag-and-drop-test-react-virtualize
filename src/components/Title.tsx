@@ -1,19 +1,15 @@
-import styled from "@emotion/styled";
-import { colors, grid } from "../utils/constants";
+import React from "react";
 
-const Title = styled.h4`
-  padding: ${grid}px;
-  transition: background-color ease 0.2s;
-  flex-grow: 1;
-  user-select: none;
-  position: relative;
-  margin: 0;
-  font-weight: 600;
-  
-  &:focus {
-    outline: 2px solid ${colors.P100};
-    outline-offset: 2px;
-  }
-`;
+interface TitleProps {
+    children: React.ReactNode;
+}
+
+const Title: React.FC<TitleProps> = ({ children }) => {
+    return (
+        <h4 className="p-2 transition-colors duration-200 flex-grow select-none relative m-0 font-semibold focus:outline-2 focus:outline-primary focus:outline-offset-2">
+            {children}
+        </h4>
+    );
+};
 
 export default Title;

@@ -1,10 +1,8 @@
 import React from "react";
 import { List, type ListRowProps } from "react-virtualized";
-import styled from "@emotion/styled";
 import { Droppable, Draggable } from "@hello-pangea/dnd";
 import Title from "./Title";
 import QuoteItem from "./QuoteItem";
-import { grid, borderRadius, colors } from "../utils/constants";
 import type { Quote } from "../utils/types";
 
 // Import react-virtualized CSS
@@ -12,43 +10,13 @@ import "react-virtualized/styles.css";
 
 const getBackgroundColor = (isDraggingOver: boolean, isDraggingFrom: boolean): string => {
     if (isDraggingOver) {
-        return colors.R50;
+        return "bg-red-50";
     }
     if (isDraggingFrom) {
-        return colors.T50;
+        return "bg-blue-50";
     }
-    return colors.N30;
+    return "bg-background";
 };
-
-const ColumnContainer = styled.div`
-  border-radius: ${borderRadius + 4}px;
-  background-color: ${colors.N0};
-  flex-shrink: 0;
-  margin: ${grid}px;
-  display: flex;
-  flex-direction: column;
-  width: 320px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-`;
-
-const HeaderContainer = styled.div`
-  background-color: ${colors.N30};
-  border-bottom: 1px solid ${colors.N200};
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: ${grid}px ${grid * 2}px;
-`;
-
-const ItemCount = styled.span`
-  background-color: ${colors.P100};
-  color: white;
-  padding: ${grid / 2}px ${grid}px;
-  border-radius: ${borderRadius + 8}px;
-  font-size: 12px;
-  font-weight: 600;
-`;
 
 // Virtual list row height
 const ROW_HEIGHT = 110;
@@ -72,10 +40,10 @@ const Column = React.memo<ColumnProps>(function Column({ columnId, quotes }) {
         // Add spacing around virtual items
         const patchedStyle: React.CSSProperties = {
             ...style,
-            left: (style.left as number) + grid,
-            top: (style.top as number) + grid,
-            width: `calc(${style.width} - ${grid * 2}px)`,
-            height: (style.height as number) - grid
+            left: (style.left as number) + 8,
+            top: (style.top as number) + 8,
+            width: `calc(${style.width} - 16px)`,
+            height: (style.height as number) - 8
         };
 
         return (
@@ -95,11 +63,13 @@ const Column = React.memo<ColumnProps>(function Column({ columnId, quotes }) {
     };
 
     return (
-        <ColumnContainer>
-            <HeaderContainer>
+        <div className="rounded-lg bg-card flex-shrink-0 m-2 flex flex-col w-80 shadow-lg overflow-hidden border border-border">
+            <div className="bg-muted border-b border-border flex items-center justify-between px-4 py-2">
                 <Title>{columnId}</Title>
-                <ItemCount>{quotes.length.toLocaleString()}</ItemCount>
-            </HeaderContainer>
+                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">
+                    {quotes.length.toLocaleString()}
+                </span>
+            </div>
 
             <Droppable
                 droppableId={columnId}
@@ -119,17 +89,15 @@ const Column = React.memo<ColumnProps>(function Column({ columnId, quotes }) {
                         ? quotes.length + 1
                         : quotes.length;
 
+                    const bgColorClass = getBackgroundColor(
+                        snapshot.isDraggingOver,
+                        Boolean(snapshot.draggingFromThisWith)
+                    );
+
                     return (
                         <div
                             ref={droppableProvided.innerRef}
-                            style={{
-                                backgroundColor: getBackgroundColor(
-                                    snapshot.isDraggingOver,
-                                    Boolean(snapshot.draggingFromThisWith)
-                                ),
-                                transition: "background-color 0.2s ease",
-                                outline: "none"
-                            }}
+                            className={`${bgColorClass} transition-colors duration-200 outline-none`}
                         >
                             <List
                                 height={LIST_HEIGHT}
@@ -144,7 +112,7 @@ const Column = React.memo<ColumnProps>(function Column({ columnId, quotes }) {
                     );
                 }}
             </Droppable>
-        </ColumnContainer>
+        </div>
     );
 });
 

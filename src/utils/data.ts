@@ -1,17 +1,11 @@
 import { colors } from "./constants";
 import type { Author, Quote, QuoteMap } from "./types";
 
-// Importar imágenes reales desde assets
-// import finnImg from "../assets/finn-min.png";
-// import bmoImg from "../assets/bmo-min.png";
-// import princessImg from "../assets/princess-min.png";
-// import jakeImg from "../assets/jake-min.png";
-
-// Placeholders - reemplaza con las rutas reales de las imágenes
-const finnImg = "https://via.placeholder.com/40/0088FF/FFFFFF?text=F";
-const bmoImg = "https://via.placeholder.com/40/00AA00/FFFFFF?text=B";
-const princessImg = "https://via.placeholder.com/40/FF00AA/FFFFFF?text=P";
-const jakeImg = "https://via.placeholder.com/40/FFAA00/FFFFFF?text=J";
+// Rutas de las imágenes desde la carpeta public
+const finnImg = "/images/finn-min.png";
+const bmoImg = "/images/bmo-min.png";
+const princessImg = "/images/princess-min.png";
+const jakeImg = "/images/jake-min.png";
 
 const jake: Author = {
     id: "1",
